@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: theme('colors.bgLight');
+    color: theme('colors.textPrimaryLight');
+    font-family: theme('fontFamily.sans');
+    transition: background-color 300ms, color 300ms;
+  }
+}
+
+@layer utilities {
+  .glass-nav {
+    @apply bg-bgLight/70 backdrop-blur-md border-b border-lavender/20 shadow-sm;
+  }
+  
+  .glass-nav-dark {
+    @apply bg-bgDark/80 backdrop-blur-md border-b border-darkAccent/30 shadow-[0_4px_30px_rgba(76,29,149,0.1)];
+  }
+
+  .glow-hover {
+    @apply hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] transition-shadow duration-300;
+  }
+
+  .glow-text {
+    @apply drop-shadow-[0_0_8px_rgba(139,92,246,0.6)];
+  }
+}
